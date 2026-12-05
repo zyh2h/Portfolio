@@ -5,6 +5,4 @@ title: Home
 
 ## About me
 
-[A sentence or two about what you study and what you like working on.] [One more
-sentence about what you are looking for: an internship, a research group, a team
-to build things with.]
+I am currently studying Biomedical Engineering and I enjoy working on physical devices. I am currently looking for research in a biology/mechanical field that can combine both aspects.

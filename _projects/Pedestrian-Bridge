@@ -1,0 +1,80 @@
+---
+layout: project
+title: Pedestrian Truss Bridge Design
+description: ENGRD 2020 Fall 2026 Portfolio Project
+technologies:
+  - Structural Mechanics
+  - Truss Analysis
+  - Engineering Design
+featured: true
+permalink: /projects/pedestrian-truss-bridge/
+---
+
+## Executive Summary
+
+[Insert executive summary.]
+
+## 1. Design Objectives
+
+[Explain the purpose and objectives of the bridge.]
+
+### Design Requirements
+
+| Parameter | Requirement |
+|---|---|
+| Bridge span | 12 m |
+| Truss height | 2.0–3.0 m |
+| Bridge width | 2.0 m |
+| Maximum vertical pedestrian load | 30 kN |
+| Minimum factor of safety | 2.0 |
+| Maximum vertical deflection | 25 mm |
+| Support conditions | Pin and roller |
+| Structural configuration | Planar, pin-jointed truss |
+
+## 2. Initial Design and Truss Geometry
+
+[Insert initial sketches and design justification.]
+
+## 3. Dimensioned Engineering Drawing
+
+[Insert dimensioned drawing.]
+
+## 4. Free-Body Diagrams
+
+[Insert free-body diagrams, loading conditions, and support reactions.]
+
+## 5. Member-Force Analysis
+
+[Insert calculations and member-force table.]
+
+## 6. Material and Cross-Section Selection
+
+[Explain material selection, cross-sectional geometry, and member dimensions.]
+
+## 7. Stress and Factor of Safety Analysis
+
+[Insert tensile stress, compressive stress, buckling, and factor of safety calculations.]
+
+## 8. Vertical Deflection Analysis
+
+[Insert unit-load method calculations and results.]
+
+## 9. Structural Mass and Self-Weight
+
+[Calculate structural mass and verify the design including self-weight.]
+
+## 10. Design Iterations and Optimization
+
+[Compare alternative designs and justify the final design.]
+
+## 11. Final Design
+
+[Insert final engineering drawing and design specifications.]
+
+## 12. Conclusion and Engineering Recommendations
+
+[Summarize results, limitations, and recommendations.]
+
+## References
+
+[Insert references.]
