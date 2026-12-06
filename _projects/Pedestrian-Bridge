@@ -10,13 +10,13 @@ featured: true
 permalink: /projects/pedestrian-truss-bridge/
 ---
 
-## Executive Summary
+## Summary
 
-[Insert executive summary.]
+This project proposes a lightweight pedestrian bridge spanning a 12 m gorge in Ithaca, New York. The structure consists of symmetrical panel trusses each 2.5 m high with a 2.0 m deck in between. Square hollow structural steel members were used to provide axial strength and buckling resistance while limiting mass of structure. Under the 30 kN load the model predicts a minimum factor of safety of 2.78 and maximum joint deflection of 2.12 mm.
 
 ## 1. Design Objectives
 
-[Explain the purpose and objectives of the bridge.]
+The objective of this project is to design a lightweight pedestrian bridge across a narrow gorge in Ithaca, New York. The bridge needs to support pedestrian loading while minimizing material used. The structure must also be symmetrical and constructed using straight members connected by pin joints.
 
 ### Design Requirements
 
@@ -33,27 +33,515 @@ permalink: /projects/pedestrian-truss-bridge/
 
 ## 2. Initial Design and Truss Geometry
 
-[Insert initial sketches and design justification.]
+Alternating triangles for the truss was selected for the pedestrian bridge because its arrangement peovides structural rigidity without separate verticle members. This seemed like the strongest truss shape while minimizing materials used. 
+
+| Parameter | Selected Value |
+|---|---:|
+| Bridge span | 12.0 m |
+| Truss height | 2.5 m |
+| Bridge width | 2.0 m |
+| Horizontal panel length | 3.0 m |
+| Diagonal length | 2.9155 m |
+| Diagonal angle | 59.04° |
+
+### Diagonal Member Length
+
+Using the Pythagorean theorem:
+
+L_d = sqrt(1.5² + 2.5²)
+
+L_d = sqrt(8.5)
+
+**L_d = 2.9155 m**
+
+### Diagonal Member Angle
+
+θ = tan⁻¹(2.5 / 1.5)
+
+**θ = 59.04°**
+
+The corresponding trigonometric values are:
+
+sin θ = 0.857493
+
+cos θ = 0.514496
 
 ## 3. Dimensioned Engineering Drawing
 
-[Insert dimensioned drawing.]
+There are five lower joints and four upper joints. The lower joints are separated by 3.0 m, while the upper joints are horizontally offset by 1.5m. The overall height is 2.5 m and horizontal distance between the supports is 12.0m.
+
+| Member Group | Members | Length (m) |
+|---|---|---:|
+| Bottom chord | AB, BC, CD, DE | 3.000 |
+| Top chord | FG, GH, HI | 3.000 |
+| Diagonal members | AF, BF, BG, CG, CH, DH, DI, EI | 2.9155 |
 
 ## 4. Free-Body Diagrams
 
 [Insert free-body diagrams, loading conditions, and support reactions.]
 
+### Pedestrian Loading
+
+The total specified pedestrian load is:
+
+P_total = 30 kN
+
+Because the bridge contains two identical longitudinal trusses, each truss supports half of the total load.
+
+P_truss = 30 / 2
+
+**P_truss = 15 kN**
+
+The uniformly distributed pedestrian load acting on each truss is:
+
+w = P_truss / L
+
+w = 15 / 12
+
+**w = 1.25 kN/m**
+
+### Conversion to Joint Loads
+
+Since the truss is modeled using idealized pin joints, the uniformly distributed pedestrian load is converted into concentrated forces at the bottom joints.
+
+Each interior joint has a tributary length of 3.0 m.
+
+P_interior = 1.25(3.0)
+
+**P_B = P_C = P_D = 3.75 kN**
+
+Each end joint has a tributary length of 1.5 m.
+
+P_end = 1.25(1.5)
+
+**P_A = P_E = 1.875 kN**
+
+The total applied pedestrian load on one truss is:
+
+P_total = 2(1.875) + 3(3.75)
+
+**P_total = 15.00 kN**
+Taking moments about joint A:
+
+ΣM_A = 0
+
+12E_y − 3(3.75) − 6(3.75) − 9(3.75) − 12(1.875) = 0
+
+12E_y = 90
+
+**E_y = 7.50 kN**
+
+Using vertical force equilibrium:
+
+ΣF_y = 0
+
+A_y + E_y − 15 = 0
+
+A_y + 7.50 − 15 = 0
+
+**A_y = 7.50 kN**
+
+Using horizontal force equilibrium:
+
+ΣF_x = 0
+
+**A_x = 0 kN**
+
+### Final Loading Including Self-Weight
+
+After selecting the cross-sectional dimensions, the self-weight of each truss member was calculated and distributed equally between its two end joints.
+
+The final nodal loads are presented below.
+
+| Joint | Pedestrian Load (kN) | Self-Weight (kN) | Total Load (kN) |
+|---|---:|---:|---:|
+| A | 1.875 | 0.087269 | 1.962269 |
+| B | 3.750 | 0.174538 | 3.924538 |
+| C | 3.750 | 0.174538 | 3.924538 |
+| D | 3.750 | 0.174538 | 3.924538 |
+| E | 1.875 | 0.087269 | 1.962269 |
+| F | 0 | 0.166221 | 0.166221 |
+| G | 0 | 0.232756 | 0.232756 |
+| H | 0 | 0.232756 | 0.232756 |
+| I | 0 | 0.166221 | 0.166221 |
+
+The total load acting on one longitudinal truss is:
+
+P_total = 15.000 + 1.496103
+
+**P_total = 16.496103 kN**
+
+Because the structure and loading conditions are symmetrical:
+
+A_y = E_y = 16.496103 / 2
+
+**A_y = E_y = 8.248052 kN**
+
+The horizontal reaction remains zero because there are no applied horizontal loads.
+
+**A_x = 0 kN**
+
 ## 5. Member-Force Analysis
 
-[Insert calculations and member-force table.]
+The method of joints was used to determine the axial forces within the truss members.
+
+At each joint, the following equilibrium equations must be satisfied:
+
+ΣF_x = 0
+
+ΣF_y = 0
+
+All unknown member forces are initially assumed to act away from the joint.
+
+The following sign convention is used:
+
+- Positive member force: tension
+- Negative member force: compression
+
+The diagonal members have the following direction cosines:
+
+sin θ = 0.857493
+
+cos θ = 0.514496
+
+### Joint A
+
+Using vertical force equilibrium:
+
+ΣF_y = 0
+
+8.248052 − 1.962269 + F_AF sin θ = 0
+
+6.285783 + 0.857493 F_AF = 0
+
+F_AF = −6.285783 / 0.857493
+
+**F_AF = −7.330 kN (Compression)**
+
+Using horizontal force equilibrium:
+
+ΣF_x = 0
+
+F_AB + F_AF cos θ = 0
+
+F_AB + (−7.330)(0.514496) = 0
+
+**F_AB = 3.771 kN (Tension)**
+
+### Joint F
+
+Using vertical force equilibrium:
+
+ΣF_y = 0
+
+−F_AF sin θ − F_BF sin θ − 0.166221 = 0
+
+−(−7.33042)(0.857493) − F_BF(0.857493) − 0.166221 = 0
+
+**F_BF = 7.137 kN (Tension)**
+
+Using horizontal force equilibrium:
+
+ΣF_x = 0
+
+−F_AF cos θ + F_BF cos θ + F_FG = 0
+
+−(−7.33042)(0.514496) + (7.13657)(0.514496) + F_FG = 0
+
+**F_FG = −7.443 kN (Compression)**
+
+The remaining member forces were determined using successive joint equilibrium and structural symmetry.
+
+The results were also computed using a linear planar truss stiffness model with member stiffness EA/L. The support reactions and joint equilibrium provide checks on the numerical solution.
+
+### Complete Member-Force Results
+
+| Member | Length (m) | Force (kN) | Loading Type |
+|---|---:|---:|---|
+| AB | 3.000 | +3.771 | Tension |
+| BC | 3.000 | +8.760 | Tension |
+| CD | 3.000 | +8.760 | Tension |
+| DE | 3.000 | +3.771 | Tension |
+| FG | 3.000 | -7.443 | Compression |
+| GH | 3.000 | -9.938 | Compression |
+| HI | 3.000 | -7.443 | Compression |
+| AF | 2.9155 | -7.330 | Compression |
+| BF | 2.9155 | +7.137 | Tension |
+| BG | 2.9155 | -2.560 | Compression |
+| CG | 2.9155 | +2.288 | Tension |
+| CH | 2.9155 | +2.288 | Tension |
+| DH | 2.9155 | -2.560 | Compression |
+| DI | 2.9155 | +7.137 | Tension |
+| EI | 2.9155 | -7.330 | Compression |
 
 ## 6. Material and Cross-Section Selection
 
-[Explain material selection, cross-sectional geometry, and member dimensions.]
+### Cross-Section Selection
+
+Square hollow sections were selected instead of solid rectangular sections because hollow sections distribute material farther from the neutral axis.
+
+This increases the second moment of area relative to the amount of material used and improves resistance to Euler buckling.
+
+Different cross-sectional dimensions were selected for the bottom chord, top chord, and diagonal members to account for their different loading conditions.
+
+### Cross-Sectional Area
+
+For a square hollow section:
+
+A = b² − (b − 2t)²
+
+Where:
+
+- b = outer width of the square section
+- t = wall thickness
+
+### Second Moment of Area
+
+I = [b⁴ − (b − 2t)⁴] / 12
+
+### Bottom Chord Members
+
+Selected cross section:
+
+**30 × 30 × 3 mm**
+
+Inner width:
+
+b_inner = 30 − 2(3) = 24 mm
+
+Cross-sectional area:
+
+A = 30² − 24²
+
+**A = 324 mm²**
+
+Second moment of area:
+
+I = (30⁴ − 24⁴) / 12
+
+**I = 39,852 mm⁴**
+
+### Top Chord Members
+
+Selected cross section:
+
+**40 × 40 × 4 mm**
+
+Inner width:
+
+b_inner = 40 − 2(4) = 32 mm
+
+Cross-sectional area:
+
+A = 40² − 32²
+
+**A = 576 mm²**
+
+Second moment of area:
+
+I = (40⁴ − 32⁴) / 12
+
+**I = 125,952 mm⁴**
+
+### Diagonal Members
+
+Selected cross section:
+
+**40 × 40 × 3 mm**
+
+Inner width:
+
+b_inner = 40 − 2(3) = 34 mm
+
+Cross-sectional area:
+
+A = 40² − 34²
+
+**A = 444 mm²**
+
+Second moment of area:
+
+I = (40⁴ − 34⁴) / 12
+
+**I = 101,972 mm⁴**
+
+### Selected Cross-Sectional Properties
+
+| Member Group | Dimensions (mm) | Area (mm²) | Second Moment of Area (mm⁴) | Quantity per Truss |
+|---|---|---:|---:|---:|
+| Bottom chord | 30 × 30 × 3 | 324 | 39,852 | 4 |
+| Top chord | 40 × 40 × 4 | 576 | 125,952 | 3 |
+| Diagonal members | 40 × 40 × 3 | 444 | 101,972 | 8 |
 
 ## 7. Stress and Factor of Safety Analysis
 
-[Insert tensile stress, compressive stress, buckling, and factor of safety calculations.]
+The axial normal stress within each member is determined using:
+
+σ = F / A
+
+Where:
+
+- σ = axial normal stress
+- F = axial member force
+- A = cross-sectional area
+
+The factor of safety against yielding is:
+
+FS_yield = σ_y / |σ|
+
+For compression members, the factor of safety against Euler buckling must also be determined.
+
+### Euler Buckling
+
+The critical buckling load for an ideal compression member is:
+
+P_cr = π²EI / (KL)²
+
+Where:
+
+- P_cr = critical buckling load
+- E = Young's modulus
+- I = second moment of area
+- K = effective length factor
+- L = unsupported member length
+
+For idealized pin-ended members:
+
+K = 1.0
+
+The factor of safety against buckling is:
+
+FS_buckling = P_cr / |F_compression|
+
+For compression members, the governing factor of safety is the smaller of the yielding and buckling factors of safety.
+
+### Sample Calculation: Bottom Chord Member BC
+
+Member BC experiences one of the largest tensile forces in the structure.
+
+F_BC = 8760.22 N
+
+A_BC = 324 mm²
+
+σ_BC = 8760.22 / 324
+
+**σ_BC = 27.04 MPa**
+
+The factor of safety against yielding is:
+
+FS_yield = 250 / 27.04
+
+**FS_yield = 9.25**
+
+Therefore, member BC satisfies the required minimum factor of safety of 2.0.
+
+### Sample Calculation: Top Chord Member GH
+
+Member GH experiences the largest compressive force in the structure.
+
+F_GH = −9937.58 N
+
+A_GH = 576 mm²
+
+The magnitude of the compressive stress is:
+
+|σ_GH| = 9937.58 / 576
+
+**|σ_GH| = 17.25 MPa**
+
+The factor of safety against yielding is:
+
+FS_yield = 250 / 17.25
+
+**FS_yield = 14.49**
+
+Although member GH has a high factor of safety against yielding, it must also be checked for buckling.
+
+Given:
+
+E = 200000 N/mm²
+
+I = 125952 mm⁴
+
+L = 3000 mm
+
+K = 1.0
+
+P_cr = π²(200000)(125952) / (1 × 3000)²
+
+**P_cr = 27,624.36 N**
+
+The factor of safety against buckling is:
+
+FS_buckling = 27624.36 / 9937.58
+
+**FS_buckling = 2.78**
+
+Since the buckling factor of safety is lower than the yielding factor of safety, buckling governs the design of member GH.
+
+### Sample Calculation: Diagonal Member AF
+
+Member AF experiences the largest compressive force among the diagonal members.
+
+F_AF = −7330.42 N
+
+A_AF = 444 mm²
+
+I_AF = 101972 mm⁴
+
+L_AF = 2915.476 mm
+
+The magnitude of the normal stress is:
+
+|σ_AF| = 7330.42 / 444
+
+**|σ_AF| = 16.51 MPa**
+
+The factor of safety against yielding is:
+
+FS_yield = 250 / 16.51
+
+**FS_yield = 15.14**
+
+The critical Euler buckling load is:
+
+P_cr = π²(200000)(101972) / (2915.476)²
+
+**P_cr = 23,680.55 N**
+
+The factor of safety against buckling is:
+
+FS_buckling = 23680.55 / 7330.42
+
+**FS_buckling = 3.23**
+
+Member AF therefore satisfies the minimum factor of safety requirement.
+
+### Complete Stress and Factor of Safety Results
+
+| Member | Force (kN) | Stress (MPa) | Governing Failure Mode | Factor of Safety |
+|---|---:|---:|---|---:|
+| AB | +3.771 | +11.64 | Yielding | 21.48 |
+| BC | +8.760 | +27.04 | Yielding | 9.25 |
+| CD | +8.760 | +27.04 | Yielding | 9.25 |
+| DE | +3.771 | +11.64 | Yielding | 21.48 |
+| FG | -7.443 | -12.92 | Buckling | 3.71 |
+| GH | -9.938 | -17.25 | Buckling | 2.78 |
+| HI | -7.443 | -12.92 | Buckling | 3.71 |
+| AF | -7.330 | -16.51 | Buckling | 3.23 |
+| BF | +7.137 | +16.07 | Yielding | 15.55 |
+| BG | -2.560 | -5.77 | Buckling | 9.25 |
+| CG | +2.288 | +5.15 | Yielding | 48.51 |
+| CH | +2.288 | +5.15 | Yielding | 48.51 |
+| DH | -2.560 | -5.77 | Buckling | 9.25 |
+| DI | +7.137 | +16.07 | Yielding | 15.55 |
+| EI | -7.330 | -16.51 | Buckling | 3.23 |
+
+### Governing Factor of Safety
+
+The smallest calculated factor of safety occurs in member GH.
+
+**Minimum Factor of Safety = 2.78**
 
 ## 8. Vertical Deflection Analysis
 
