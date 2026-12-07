@@ -545,24 +545,419 @@ The smallest calculated factor of safety occurs in member GH.
 
 ## 8. Vertical Deflection Analysis
 
-[Insert unit-load method calculations and results.]
+The maximum allowable vertical deflection specified in the assignment is 25 mm.
+
+The unit-load method, also known as the virtual work method, was used to calculate the vertical displacement at the midpoint of the bridge.
+
+Joint C was selected because it is located at the center of the span and is expected to experience the largest downward displacement under symmetrical loading.
+
+### Unit-Load Method
+
+The vertical deflection is calculated using:
+
+δ_C = Σ(N_i n_i L_i / A_i E)
+
+Where:
+
+- N_i = actual axial member force, including pedestrian loading and self-weight
+- n_i = virtual axial member force divided by the applied unit load
+- L_i = member length
+- A_i = member cross-sectional area
+- E = Young's modulus
+- δ_C = vertical deflection at joint C
+
+All member forces and lengths are converted to consistent units:
+
+- Force: N
+- Length: mm
+- Area: mm²
+- Young's modulus: N/mm²
+
+### Virtual Loading Conditions
+
+The actual loads are removed from the virtual structure, and a downward unit load of 1 N is applied at joint C.
+
+Because the unit load is applied at the center of the span:
+
+A_y = E_y = 0.5 N
+
+The virtual member forces are determined using the method of joints.
+
+![Unit-load method diagram]({{ site.baseurl }}/assets/images/truss-bridge/09-deflection.png)
+
+*Figure 9. Virtual unit load applied at joint C and exaggerated vertical displacement of the lower chord.*
+
+### Unit-Load Calculation Results
+
+| Member | Actual Force N_i (N) | Virtual Force Coefficient n_i | Deflection Contribution (mm) |
+|---|---:|---:|---:|
+| AB | +3771.47 | +0.3000 | 0.05238 |
+| BC | +8760.22 | +0.9000 | 0.36501 |
+| CD | +8760.22 | +0.9000 | 0.36501 |
+| DE | +3771.47 | +0.3000 | 0.05238 |
+| FG | -7443.21 | -0.6000 | 0.11630 |
+| GH | -9937.58 | -1.2000 | 0.31055 |
+| HI | -7443.21 | -0.6000 | 0.11630 |
+| AF | -7330.42 | -0.5831 | 0.14033 |
+| BF | +7136.57 | +0.5831 | 0.13662 |
+| BG | -2560 | -0.5831 | 0.04901 |
+| CG | +2288 | +0.5831 | 0.04381 |
+| CH | +2288 | +0.5831 | 0.04381 |
+| DH | -2560 | -0.5831 | 0.04901 |
+| DI | +7136.57 | +0.5831 | 0.13662 |
+| EI | -7330.42 | -0.5831 | 0.14033 |
+
+### Sample Deflection Contribution: Member GH
+
+N_GH = −9937.58 N
+
+n_GH = −1.20
+
+L_GH = 3000 mm
+
+A_GH = 576 mm²
+
+E = 200000 N/mm²
+
+δ_GH = (−9937.58)(−1.20)(3000) / [(576)(200000)]
+
+**δ_GH = 0.31055 mm**
+
+Summing the contributions from all 15 members:
+
+**δ_C = 2.11748 mm**
+
+Therefore, the calculated midpoint deflection is approximately:
+
+**δ_C = 2.12 mm downward**
+
+### Vertical Joint Displacements
+
+The planar stiffness model was also used to calculate the vertical displacement of each joint.
+
+| Joint | Downward Displacement (mm) |
+|---|---:|
+| A | 0.0000 |
+| B | 1.5332 |
+| C | 2.1175 |
+| D | 1.5332 |
+| E | 0.0000 |
+| F | 0.8227 |
+| G | 1.9522 |
+| H | 1.9522 |
+| I | 0.8227 |
+
+The largest vertical displacement occurs at joint C.
+
+### Deflection Requirement Verification
+
+Maximum calculated vertical deflection = 2.12 mm
+
+Maximum allowable vertical deflection = 25.00 mm
+
+Percentage of allowable deflection:
+
+Percentage = (2.11748 / 25)(100)
+
+**Percentage = 8.47%**
+
+The calculated vertical deflection is significantly lower than the maximum allowable value. Therefore, vertical joint deflection does not govern the selected member dimensions.
+
+Instead, Euler buckling of the compression members is the controlling design consideration.
+
+The deflection of the pedestrian deck between truss joints is not included in this simplified analysis.
 
 ## 9. Structural Mass and Self-Weight
 
-[Calculate structural mass and verify the design including self-weight.]
+The mass of each structural member is calculated using:
+
+m = ρAL
+
+Where:
+
+- m = member mass
+- ρ = material density
+- A = member cross-sectional area
+- L = member length
+
+The density of structural steel is assumed to be:
+
+ρ = 7850 kg/m³
+
+### Bottom Chord Mass
+
+Number of members per truss = 4
+
+A = 324 × 10⁻⁶ m²
+
+L = 3.0 m
+
+m_bottom = 4(7850)(324 × 10⁻⁶)(3.0)
+
+**m_bottom = 30.5208 kg**
+
+### Top Chord Mass
+
+Number of members per truss = 3
+
+A = 576 × 10⁻⁶ m²
+
+L = 3.0 m
+
+m_top = 3(7850)(576 × 10⁻⁶)(3.0)
+
+**m_top = 40.6944 kg**
+
+### Diagonal Member Mass
+
+Number of members per truss = 8
+
+A = 444 × 10⁻⁶ m²
+
+L = 2.915476 m
+
+m_diagonal = 8(7850)(444 × 10⁻⁶)(2.915476)
+
+**m_diagonal = 81.2928 kg**
+
+### Total Longitudinal Truss Mass
+
+| Member Group | Mass of One Truss (kg) | Mass of Both Trusses (kg) |
+|---|---:|---:|
+| Bottom chord | 30.52 | 61.04 |
+| Top chord | 40.69 | 81.39 |
+| Diagonal members | 81.29 | 162.59 |
+| Total | 152.51 | 305.02 |
+
+The total mass of both longitudinal trusses is:
+
+m_total = 2(30.5208 + 40.6944 + 81.2928)
+
+**m_total = 305.02 kg**
+
+### Structural Self-Weight
+
+The structural self-weight is determined using:
+
+W = mg
+
+W = 305.015998(9.81)
+
+W = 2992.21 N
+
+**W = 2.99221 kN**
+
+Therefore, the self-weight of one longitudinal truss is:
+
+W_truss = 2.99221 / 2
+
+**W_truss = 1.49610 kN**
+
+### Final Combined Load
+
+The total applied pedestrian load and structural self-weight are combined:
+
+P_combined = P_pedestrian + W_structure
+
+P_combined = 30.000 + 2.99221
+
+**P_combined = 32.99221 kN**
+
+Each longitudinal truss supports:
+
+P_truss = 32.99221 / 2
+
+**P_truss = 16.49610 kN**
+
+The self-weight of each member was distributed equally between its two end joints and included in the final member-force, stress, factor of safety, and deflection calculations.
+
+The structural mass represents only the two longitudinal trusses. The pedestrian deck, transverse floor beams, connections, lateral bracing, and foundations are not included in this mass estimate.
+
 
 ## 10. Design Iterations and Optimization
 
-[Compare alternative designs and justify the final design.]
+The objective of the optimization process was to reduce structural mass while maintaining the required minimum factor of safety and satisfying the maximum allowable vertical deflection.
+
+The four-panel Warren truss geometry was maintained throughout the following design iterations. Different combinations of square hollow sections were investigated.
+
+### Iteration 1: Uniform Cross Sections
+
+The first design uses the same 40 × 40 × 3 mm square hollow section for all members.
+
+This simplifies fabrication but does not account for the differences between tension and compression members.
+
+- Bottom chord: 40 × 40 × 3 mm
+- Top chord: 40 × 40 × 3 mm
+- Diagonal members: 40 × 40 × 3 mm
+- Structural mass: 308.97 kg
+- Minimum factor of safety: 2.25
+- Maximum vertical deflection: 2.05 mm
+
+This configuration satisfies the assignment requirements but falls below the preferred design target of approximately 2.5.
+
+### Iteration 2: Reduced Bottom Chord Dimensions
+
+Since the bottom chord members experience tension, their cross-sectional dimensions can be reduced without introducing Euler buckling concerns under the specified loading conditions.
+
+- Bottom chord: 30 × 30 × 3 mm
+- Top chord: 40 × 40 × 3 mm
+- Diagonal members: 40 × 40 × 3 mm
+- Structural mass: 286.36 kg
+- Minimum factor of safety: 2.27
+- Maximum vertical deflection: 2.26 mm
+
+This design reduces structural mass while maintaining the minimum required factor of safety.
+
+However, the governing factor of safety remains below the preferred target of approximately 2.5.
+
+### Iteration 3: Increased Top Chord Wall Thickness
+
+The top chord members experience the largest compressive forces. Therefore, the top chord wall thickness was increased from 3 mm to 4 mm to improve buckling resistance.
+
+- Bottom chord: 30 × 30 × 3 mm
+- Top chord: 40 × 40 × 4 mm
+- Diagonal members: 40 × 40 × 3 mm
+- Structural mass: 305.02 kg
+- Minimum factor of safety: 2.78
+- Maximum vertical deflection: 2.12 mm
+
+This configuration exceeds the preferred factor of safety while maintaining relatively low structural mass.
+
+### Iteration 4: Increased Compression Member Dimensions
+
+The fourth design investigates larger top chord and diagonal members to provide additional buckling resistance.
+
+- Bottom chord: 40 × 40 × 3 mm
+- Top chord: 50 × 50 × 3 mm
+- Diagonal members: 50 × 50 × 3 mm
+- Structural mass: 369.87 kg
+- Minimum factor of safety: 4.52
+- Maximum vertical deflection: 1.78 mm
+
+Although this configuration provides a higher factor of safety, it requires significantly more material than the other designs.
+
+### Comparison of Design Iterations
+
+| Iteration | Bottom Chord (mm) | Top Chord (mm) | Diagonals (mm) | Mass (kg) | Minimum FS | Deflection (mm) |
+|---|---|---|---|---:|---:|---:|
+| 1 | 40×40×3 | 40×40×3 | 40×40×3 | 308.97 | 2.25 | 2.05 |
+| 2 | 30×30×3 | 40×40×3 | 40×40×3 | 286.36 | 2.27 | 2.26 |
+| 3 (Selected) | 30×30×3 | 40×40×4 | 40×40×3 | 305.02 | 2.78 | 2.12 |
+| 4 | 40×40×3 | 50×50×3 | 50×50×3 | 369.87 | 4.52 | 1.78 |
+
+### Final Design Selection
+
+Iteration 3 was selected as the final proposed design because it provides a balance between structural safety and material efficiency.
+
+Although Iteration 2 has the lowest structural mass among the configurations investigated, its minimum factor of safety is below the preferred design target of approximately 2.5.
+
+Iteration 4 provides a considerably higher factor of safety, but its increased structural mass does not provide a necessary improvement for the specified loading conditions.
+
+Compared with Iteration 4, the selected design reduces structural mass by:
+
+Mass Reduction = 369.87 − 305.02
+
+**Mass Reduction = 64.85 kg**
+
+Percentage Reduction = (64.85 / 369.87)(100)
+
+**Percentage Reduction = 17.5%**
+
+Iteration 3 was therefore selected because it satisfies the assignment requirements, exceeds the preferred safety target, and uses relatively simple cross-sectional dimensions.
+
+This optimization represents a comparison of four configurations rather than proof of a globally minimum-mass design. Additional optimization could investigate different truss heights, panel counts, materials, or individual member sizes.
 
 ## 11. Final Design
 
-[Insert final engineering drawing and design specifications.]
+The final proposed bridge consists of two identical four-panel Warren trusses constructed using square hollow structural steel members.
+
+The bridge spans 12.0 m, has a height of 2.5 m, and provides a width of 2.0 m for pedestrian traffic.
+
+Three different cross-sectional dimensions were selected according to the loading characteristics of each member group.
+
+![Final Warren truss engineering drawing]({{ site.baseurl }}/assets/images/truss-bridge/10-final.png)
+
+*Figure 10. Final Warren truss design with selected cross-sectional dimensions for each member group.*
+
+### Final Design Specifications
+
+| Parameter | Final Design |
+|---|---|
+| Truss configuration | Four-panel Warren truss |
+| Span | 12.0 m |
+| Height | 2.5 m |
+| Width | 2.0 m |
+| Bottom chord panel length | 3.0 m |
+| Diagonal length | 2.9155 m |
+| Diagonal angle | 59.04° |
+| Material | Structural steel |
+| Bottom chord section | 30 × 30 × 3 mm |
+| Top chord section | 40 × 40 × 4 mm |
+| Diagonal section | 40 × 40 × 3 mm |
+| Number of longitudinal trusses | 2 |
+| Number of members per truss | 15 |
+| Total longitudinal members | 30 |
+| Total pedestrian load | 30.0 kN |
+| Longitudinal truss self-weight | 2.992 kN |
+| Combined applied load | 32.992 kN |
+| Maximum tensile force | 8.760 kN |
+| Maximum compressive force | 9.938 kN |
+| Critical member | GH |
+| Governing failure mode | Euler buckling |
+| Minimum factor of safety | 2.78 |
+| Maximum vertical deflection | 2.12 mm |
+| Combined longitudinal truss mass | 305.02 kg |
+
+### Verification of Design Requirements
+
+| Design Requirement | Calculated Result | Assessment |
+|---|---|---|
+| Bridge span = 12 m | 12.0 m | Satisfied |
+| Truss height = 2.0–3.0 m | 2.5 m | Satisfied |
+| Bridge width = 2.0 m | 2.0 m | Satisfied |
+| Pedestrian load = 30 kN | 30.0 kN | Included |
+| Minimum factor of safety = 2.0 | 2.78 | Satisfied in ideal model |
+| Maximum deflection = 25 mm | 2.12 mm | Satisfied in ideal model |
+| Pin and roller supports | Included | Satisfied |
+| Structural symmetry | Symmetrical | Satisfied |
+| Straight pin-jointed members | Included | Satisfied |
+| Member self-weight | 2.992 kN | Included |
+| Planar structural rigidity | Triangulated | Satisfied |
+| Minimize structural mass | 305.02 kg | Limited optimization performed |
 
 ## 12. Conclusion and Engineering Recommendations
 
-[Summarize results, limitations, and recommendations.]
+The proposed four-panel Warren truss provides a lightweight preliminary structural design for a pedestrian bridge spanning a 12 m gorge.
 
-## References
+The selected design uses a combination of 30 × 30 × 3 mm, 40 × 40 × 4 mm, and 40 × 40 × 3 mm square hollow structural steel members.
 
-[Insert references.]
+Under the specified pedestrian loading and calculated member self-weight, the governing failure mode is Euler buckling of the central top chord member GH.
+
+The minimum calculated factor of safety is 2.78, exceeding the required minimum value of 2.0 and the preferred design target of approximately 2.5.
+
+The maximum calculated vertical joint deflection is 2.12 mm, which is significantly below the allowable deflection of 25 mm.
+
+The combined mass of the two longitudinal trusses is approximately 305.02 kg.
+
+The optimization process demonstrates that selecting different cross-sectional dimensions based on member loading can improve material efficiency. Increasing the cross-sectional dimensions of compression members improves buckling resistance, while reducing the dimensions of tension members reduces unnecessary structural mass.
+
+Although the design satisfies the specified numerical requirements under the idealized planar truss model, additional analysis would be required before practical construction.
+
+Future engineering considerations include:
+
+- Design and verification of transverse floor beams.
+- Inclusion of pedestrian deck weight.
+- Design of lateral bracing to prevent out-of-plane buckling.
+- Verification of connection and gusset plate strength.
+- Selection of actual commercially available structural steel sections.
+- Consideration of asymmetric pedestrian loading.
+- Analysis of pedestrian-induced vibrations.
+- Verification of local buckling resistance.
+- Analysis of wind and environmental loading.
+- Design of foundations and bridge supports.
+- Verification against applicable bridge design standards.
+- Further optimization of individual member dimensions.
+
+Overall, the selected Warren truss represents a preliminary balance between structural safety, rigidity, simplicity, and material efficiency within the constraints of the assignment.
+
+![ssss]({{ "/assets/images/3D-view.jpg" | relative_url }}){: .inline-image-l}
