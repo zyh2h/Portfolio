@@ -8,14 +8,14 @@ technologies:
   - Engineering Design
 featured: true
 image: /assets/images/Proposed-Truss.jpg
-imagealt: Three-dimensional Warren truss pedestrian bridge
+imagealt: Three-dimensional truss pedestrian bridge
 permalink: /projects/pedestrian-truss-bridge/
 ---
 
 ## Summary
 This project proposes a lightweight bridge spanning a 12 m gorge in Ithaca, New York. The structure is made of two symmetrical trusses each 2.5 m high and with a 2.0 m deck in between. Square hollow strucutral steel members were selected to provide strenght while minimizing mass.
 
-Under the 30 kN pedestrian load and truss self-weight, the design has a minimum factor of safety of 2.78, a maximum vertical deflection of 2.12 mm, and a total longitudinal truss mass of 305.02 kg.
+Under the 30 kN pedestrian load and truss self weight, the design has a minimum factor of safety of 2.78, a maximum vertical deflection of 2.12 mm, and a total longitudinal truss mass of 305.02 kg.
 
 ## 1. Design Objectives
 
@@ -98,11 +98,11 @@ There are five lower joints and four upper joints. The lower joints are separate
 | Top chord | FG, GH, HI | 3.000 |
 | Diagonals | AF, BF, BG, CG, CH, DH, DI, EI | 2.9155 |
 
-## 4. Free-Body Diagrams
+## 4. Free Body Diagrams
 
 ### Pedestrian Loading
 
-The 30 kN pedestrian load is distributed equally between the two longitudinal trusses.
+The 30 kN pedestrian load is equal between the two trusses.
 
 P_truss = 30 / 2 = 15 kN
 
@@ -123,13 +123,9 @@ End joint loads:
 ### Support Reactions
 
 ΣM_A = 0
-
 12E_y − 3(3.75) − 6(3.75) − 9(3.75) − 12(1.875) = 0
-
 **E_y = 7.50 kN**
-
 ΣF_y = 0
-
 A_y + 7.50 − 15 = 0
 
 **A_y = 7.50 kN**
@@ -142,7 +138,7 @@ A_y + 7.50 − 15 = 0
 
 The self weight of each member was distributed equally between its two end joints. The mass calculations are shown in Section 9.
 
-| Joint | Pedestrian Load (kN) | Self-Weight (kN) | Total Load (kN) |
+| Joint | Pedestrian Load (kN) | Self Weight (kN) | Total Load (kN) |
 |---|---:|---:|---:|
 | A, E | 1.875 | 0.0873 | 1.9623 |
 | B, C, D | 3.750 | 0.1745 | 3.9245 |
@@ -163,9 +159,9 @@ Due to symmetry:
 
 *Figure 6. Final free-body diagram including truss self-weight.*
 
-## 5. Member-Force Analysis
+## 5. Member Force Analysis
 
-The method of joints was used to determine the axial forces. Positive forces represent tension, while negative forces represent compression.
+Positive forces represent tension, while negative forces represent compression.
 
 ### Joint A
 
@@ -195,7 +191,7 @@ F_AB + (−7.330)(0.514496) = 0
 
 **F_FG = −7.443 kN (Compression)**
 
-The remaining forces were obtained through successive joint equilibrium and symmetry. The results include pedestrian loading and member self-weight.
+The remaining forces were obtained through successive joint equilibrium and symmetry. The results include pedestrian loading and member self weight.
 
 | Member | Force (kN) | Type |
 |---|---:|---|
@@ -215,9 +211,9 @@ The remaining forces were obtained through successive joint equilibrium and symm
 | DI | +7.137 | Tension |
 | EI | −7.330 | Compression |
 
-The largest tensile force occurs in members BC and CD, while the largest compressive force occurs in member GH.
+The largest tensile force is in members BC and CD and largest compressive force in member GH. Symmetry can be used here.
 
-## 6. Material and Cross-Section Selection
+## 6. Material and Cross Sections
 
 Structural steel was selected because of its high strength and elastic modulus. Square hollow sections were chosen because they provide a relatively large second moment of area while minimizing material usage.
 
@@ -230,7 +226,7 @@ Structural steel was selected because of its high strength and elastic modulus. 
 | Density | 7850 kg/m³ |
 | Effective length factor, K | 1.0 |
 
-### Cross-Sectional Properties
+### Cross Sectional Properties
 
 For a square hollow section:
 
@@ -256,19 +252,15 @@ I = (40⁴ − 32⁴) / 12 = 125,952 mm⁴
 
 ## 7. Stress and Factor of Safety Analysis
 
-The axial stress and factor of safety against yielding are calculated using:
-
 σ = F / A
 
 FS_yield = σ_y / |σ|
 
-Compression members must also satisfy Euler buckling:
+Euler buckling:
 
 P_cr = π²EI / (KL)²
 
 FS_buckling = P_cr / |F|
-
-The smaller factor of safety governs compression members.
 
 ### Sample Calculation: Member BC
 
@@ -312,8 +304,6 @@ FS_buckling = 23680.55 / 7330.42
 
 ### Complete Stress and Factor of Safety Results
 
-Symmetrical members have identical results.
-
 | Members | Stress (MPa) | Failure Mode | Factor of Safety |
 |---|---:|---|---:|
 | AB, DE | +11.64 | Yielding | 21.48 |
@@ -333,7 +323,7 @@ Therefore, the design satisfies the required factor of safety under the idealize
 
 ## 8. Vertical Deflection Analysis
 
-The unit-load method was used to calculate vertical deflection at the midpoint of the bridge, joint C.
+The unit-load method was used to calculate vertical
 
 δ_C = Σ(N_i n_i L_i / A_i E)
 
@@ -374,7 +364,7 @@ The maximum vertical joint displacement
 
 The deflection requirement is satisfied.
 
-## 9. Structural Mass and Self-Weight
+## 9. Structural Mass and Self Weight
 
 Member mass is calculated using:
 
@@ -406,8 +396,6 @@ m_diagonal = 8(7850)(444 × 10⁻⁶)(2.915476)
 | Top chord | 40.69 | 81.39 |
 | Diagonals | 81.29 | 162.59 |
 | Total | 152.51 | 305.02 |
-
-Using unrounded values:
 
 **Total Mass = 305.02 kg**
 
@@ -448,11 +436,11 @@ Mass reduction = 369.87 − 305.02 = 64.85 kg
 
 ## 11. Final Design
 
-The final design consists of two identical four-panel Warren trusses constructed from square hollow structural steel members.
+The final design consists of two identical four-panel trusses constructed from square hollow structural steel members.
 
 ![Final engineering drawing]({{ "/assets/images/Final%20Engineering%20Drawing.jpg" | relative_url }}){: style="width: 100%"}
 
-*Figure 8. Final Warren truss engineering drawing.*
+*Figure 8. Final truss engineering drawing.*
 
 ### Final Design Specifications
 
@@ -498,5 +486,5 @@ Further analysis should include asymmetric loading and the current design assums
 
 - Cornell University, ENGRD 2020 Fall 2026 Portfolio Problem.
 - ENGRD 2020 course materials on trusses, axial stress, and Euler buckling.
-- Unit-load method and virtual work for truss deflection.
-- AI assistance documentation and independent calculation verification.
+- Unit load method and virtual work for truss deflection.
+- AI assistance documentation for fixing formating and image inputting.
